@@ -21,12 +21,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://invitavale.com/XV-Ana-Sofia/vista-previa.jpg">
     <meta property="og:locale" content="es_DO">
-    <link rel="preload" as="image" href="intro-poster-azul.jpg">
+    <link rel="preload" as="image" href="sobre.webp">
+    <link rel="preload" as="image" href="sobre-sello.webp">
     <link rel="preload" as="image" href="foto0.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="royale.css?v=3">
+    <link rel="stylesheet" href="royale.css?v=4">
     <style>
     .hero .apellido{font-family:var(--caps);letter-spacing:.34em;font-size:13px;color:#FFFFFF;margin:-4px 0 12px;text-shadow:0 1px 8px rgba(30,65,90,.5);text-transform:uppercase}
     .lugar-img{max-width:360px;margin:26px auto 0;position:relative;z-index:0}
@@ -40,13 +41,20 @@
 <body>
 <div class="page-bg" aria-hidden="true"></div>
 
-<!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
-<div id="introVideo" class="intro-video" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Ana Sofía">
-    <video id="doorVideo" poster="intro-poster-azul.jpg" playsinline webkit-playsinline preload="auto">
-        <source src="intro-azul.mp4" type="video/mp4">
-        <source src="intro-azul.webm" type="video/webm">
-    </video>
-    <div class="intro-light"></div>
+<!-- Intro: sobre que se abre. Al tocarlo arranca la música y se abre -->
+<div id="introVideo" class="intro-video intro-sobre" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Ana Sofía">
+    <div class="sobre-stage">
+        <img class="sobre-foto" src="foto0.jpg" alt="">
+        <div class="sobre-luz"></div>
+        <div class="flap f-left"></div>
+        <div class="flap f-right"></div>
+        <div class="flap f-bottom"></div>
+        <div class="flap f-top">
+            <div class="sobre-nombre"><span>Mis XV Años</span><b>Ana Sofía</b></div>
+        </div>
+        <img class="sello s-izq" src="sobre-sello.webp" alt="">
+        <img class="sello s-der" src="sobre-sello.webp" alt="">
+    </div>
     <button class="intro-hint" type="button" tabindex="-1">
         <span class="intro-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
         Toca para abrir
@@ -243,6 +251,6 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="royale.js?v=3" defer></script>
+<script src="royale.js?v=4" defer></script>
 </body>
 </html>

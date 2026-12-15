@@ -254,7 +254,7 @@ section,footer.foot{position:relative;overflow:hidden}
 
 /* ---------- intro: video de la puerta ---------- */
 html.intro-lock,html.intro-lock body{overflow:hidden}
-.intro-video{position:fixed;inset:0;z-index:10000;background:#DFECF6 url('intro-poster-azul.jpg') center/cover no-repeat;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:opacity 1.8s cubic-bezier(.4,0,.2,1),visibility 1.8s}
+.intro-video{position:fixed;inset:0;z-index:10000;background:#0E1F3D;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:opacity 1.8s cubic-bezier(.4,0,.2,1),visibility 1.8s}
 .intro-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform 2.2s cubic-bezier(.22,.61,.36,1),filter 2.2s ease}
 .intro-light{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#FFFDF6 0%,#FFF3DA 40%,rgba(225,238,248,.95) 100%);transition:opacity .9s ease}
 .intro-video.is-leaving .intro-light{opacity:1}
@@ -374,3 +374,46 @@ html.intro-done .hero-text>:nth-child(4){animation-delay:1s}
   [class*="anim-"],.cal .g .on::before{animation:none!important}
   .tl-fill{display:none}
 }
+
+/* ===== v4: intro con sobre que se abre ===== */
+.intro-sobre{}
+.sobre-stage{--sw:max(100vw,56.28vh);position:absolute;left:50%;top:50%;width:var(--sw);height:calc(var(--sw)*1.77683);transform:translate(-50%,-50%)}
+.sobre-foto{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;max-width:none;object-fit:cover;object-position:50% 14%;opacity:0;transform:scale(1.18);filter:brightness(1.15) blur(4px)}
+.sobre-stage .sobre-foto{position:absolute;left:50%;top:50%;width:100vw;height:100vh;height:100svh;translate:-50% -50%}
+.sobre-luz{position:absolute;left:50%;top:52%;width:10%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,#FFF8E6 0%,rgba(255,236,190,.85) 35%,rgba(255,220,150,0) 70%);opacity:0;pointer-events:none;z-index:6}
+.flap{position:absolute;inset:0;background:#0E1F3D url('sobre.webp') center/100% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.f-top{clip-path:polygon(0 0,100% 0,100% 27.2%,59.7% 52%,40.3% 52%,0 27.3%);transform-origin:50% 0;z-index:4}
+.f-left{clip-path:polygon(0 27.3%,40.3% 52%,0 75%);transform-origin:0 50%;z-index:3}
+.f-right{clip-path:polygon(100% 27.2%,59.7% 52%,100% 75.4%);transform-origin:100% 50%;z-index:3}
+.f-bottom{clip-path:polygon(0 75%,40.3% 52%,59.7% 52%,100% 75.4%,100% 100%,0 100%);transform-origin:50% 100%;z-index:2}
+.flap::after{content:"";position:absolute;inset:0;background:#000;opacity:0}
+.sobre-nombre{position:absolute;left:0;right:0;top:12%;text-align:center;color:#F3D58A}
+.sobre-nombre span{display:block;font-family:var(--caps);font-size:calc(var(--sw)*.032);letter-spacing:.42em;color:#E9C987;margin-bottom:.4em}
+.sobre-nombre b{display:block;font-family:var(--script);font-weight:400;font-size:calc(var(--sw)*.14);line-height:1;background:linear-gradient(180deg,#FFF1C4 10%,#E9C26A 55%,#B8862E 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.sello{position:absolute;left:31.35%;top:41.87%;width:37.73%;height:34.09%;max-width:none;z-index:7;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:sello-latido 2.4s ease-in-out infinite;transform-origin:50% 29%}
+.s-izq{clip-path:inset(0 50% 0 0)}
+.s-der{clip-path:inset(0 0 0 50%)}
+@keyframes sello-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.intro-sobre.abriendo .sello{animation:none}
+.intro-sobre.abriendo .s-izq{animation:sello-izq 1.25s cubic-bezier(.5,0,.75,.4) forwards}
+.intro-sobre.abriendo .s-der{animation:sello-der 1.25s cubic-bezier(.5,0,.75,.4) forwards}
+@keyframes sello-izq{0%{transform:none}14%{transform:scale(1.1)}26%{transform:scale(1) rotate(-3deg)}100%{transform:translate(-55%,70%) rotate(-38deg);opacity:0}}
+@keyframes sello-der{0%{transform:none}14%{transform:scale(1.1)}26%{transform:scale(1) rotate(3deg)}100%{transform:translate(55%,75%) rotate(42deg);opacity:0}}
+.intro-sobre.abriendo .sobre-luz{animation:luz 1.6s ease-out .3s forwards}
+@keyframes luz{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(14)}}
+.intro-sobre.abriendo .f-top{animation:abre-top 1.3s cubic-bezier(.5,.05,.45,1) .6s forwards}
+.intro-sobre.abriendo .f-left{animation:abre-izq 1.2s cubic-bezier(.65,0,.35,1) 1.15s forwards}
+.intro-sobre.abriendo .f-right{animation:abre-der 1.2s cubic-bezier(.65,0,.35,1) 1.15s forwards}
+.intro-sobre.abriendo .f-bottom{animation:abre-bot 1.2s cubic-bezier(.65,0,.35,1) 1.3s forwards}
+.intro-sobre.abriendo .f-top::after{animation:sombra 1.1s ease-in .7s forwards}
+@keyframes sombra{to{opacity:.55}}
+@keyframes abre-top{0%{transform:perspective(1600px) rotateX(0)}75%{opacity:1}100%{transform:perspective(1600px) rotateX(105deg) translateY(-6%);opacity:0}}
+@keyframes abre-bot{0%{transform:none}100%{transform:translateY(102%)}}
+@keyframes abre-izq{0%{transform:none}100%{transform:translateX(-102%)}}
+@keyframes abre-der{0%{transform:none}100%{transform:translateX(102%)}}
+.intro-sobre.abriendo .sobre-foto{animation:foto-entra 2.4s cubic-bezier(.22,.61,.36,1) .9s forwards}
+@keyframes foto-entra{0%{opacity:0;transform:scale(1.18);filter:brightness(1.4) blur(6px)}45%{opacity:1}100%{opacity:1;transform:scale(1);filter:none}}
+.intro-sobre .intro-light{display:none}
+.intro-sobre.is-leaving{transition-delay:0s;transition-duration:1s}
+.intro-sobre .intro-hint{z-index:9}
+@media (prefers-reduced-motion:reduce){.sello{animation:none}}
