@@ -68,15 +68,18 @@ function setupGuest() {
     }
 }
 
-// ---------- Intro: sobre que se abre ----------
-// El toque del invitado arranca la música (lo exigen iPhone y Android) y abre el sobre.
-const SOBRE_DURACION = 5300;   // ms hasta que se ve la portada
+// ---------- Intro: video de la puerta ----------
+// El toque del invitado arranca el video (con su sonido) y la música en el
+// mismo gesto, que es lo que exigen iPhone y Android. En el segundo 3 se
+// apaga el sonido del video y queda solo la música.
+const VIDEO_SONIDO_HASTA = 3;
 
 function initializeIntro() {
     const intro = document.getElementById('introVideo');
+    const video = document.getElementById('doorVideo');
     const audio = document.getElementById('bgMusic');
     const root = document.documentElement;
-    if (!intro) { root.classList.remove('intro-lock'); return; }
+    if (!intro || !video) { root.classList.remove('intro-lock'); return; }
 
     let started = false, finished = false;
 
@@ -87,25 +90,57 @@ function initializeIntro() {
         intro.classList.add('is-leaving');
         root.classList.remove('intro-lock');
         root.classList.add('intro-done');
-        setTimeout(() => intro.remove(), 1400);
+        setTimeout(() => intro.remove(), 2000);
         subirMusica(audio);
     };
 
     const start = () => {
         if (started) return;
         started = true;
-        intro.classList.add('is-playing', 'abriendo');
+        intro.classList.add('is-playing');
         document.getElementById('musicPlayer').style.display = 'block';
 
         if (audio) {
             try { audio.currentTime = 0; } catch (e) {}
             audio.muted = false;
-            try { audio.volume = 0.6; } catch (e) {}
+            try { audio.volume = 0.55; } catch (e) {}
             const pa = audio.play();
             if (pa && pa.catch) pa.catch(() => {});
-            setTimeout(() => subirMusica(audio), 900);
         }
-        setTimeout(finish, SOBRE_DURACION);
+
+        video.muted = false;
+        try { video.volume = 1; } catch (e) {}
+        let silenciado = false;
+        const silenciar = () => {
+            if (silenciado) return;
+            silenciado = true;
+            apagarSonido(video);
+            subirMusica(audio);
+        };
+        video.addEventListener('timeupdate', function onT() {
+            if (video.currentTime >= VIDEO_SONIDO_HASTA) {
+                video.removeEventListener('timeupdate', onT);
+                silenciar();
+            }
+        });
+        setTimeout(silenciar, (VIDEO_SONIDO_HASTA + 1) * 1000);
+
+        const pv = video.play();
+        if (pv && pv.catch) {
+            pv.catch(() => {
+                video.muted = true;
+                video.play().catch(() => finish());
+            });
+        }
+        video.addEventListener('timeupdate', function nearEnd() {
+            if (isFinite(video.duration) && video.currentTime >= video.duration - 0.6) {
+                video.removeEventListener('timeupdate', nearEnd);
+                finish();
+            }
+        });
+        video.addEventListener('ended', finish);
+        const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 8;
+        setTimeout(finish, (dur + 2.5) * 1000);
 
         // Si el teléfono no dejó sonar la música, el próximo toque la arranca
         const retry = () => {
@@ -122,6 +157,7 @@ function initializeIntro() {
     intro.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
     });
+    video.addEventListener('error', () => { if (started) finish(); });
 }
 
 function apagarSonido(video) {
@@ -156,8 +192,8 @@ function updateMusicIcon() {
     const icon = document.getElementById('volumeIcon');
     if (!icon) return;
     icon.innerHTML = isPlaying
-        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#34566E"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#34566E" stroke-width="2" stroke-linecap="round"/>'
-        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#34566E"/><line x1="16" y1="9" x2="22" y2="15" stroke="#34566E" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="9" x2="16" y2="15" stroke="#34566E" stroke-width="2" stroke-linecap="round"/>';
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#6E3448"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#6E3448" stroke-width="2" stroke-linecap="round"/>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#6E3448"/><line x1="16" y1="9" x2="22" y2="15" stroke="#6E3448" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="9" x2="16" y2="15" stroke="#6E3448" stroke-width="2" stroke-linecap="round"/>';
 }
 
 // ---------- Cuenta regresiva ----------
@@ -436,4 +472,20 @@ function showToast(msg) {
     t.classList.add('show');
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ---------- Copiar número de cuenta ----------
+function copiarCuenta() {
+    const num = document.getElementById('ctNum').textContent.trim();
+    const ok = () => showToast('Número de cuenta copiado');
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(num).then(ok).catch(() => copiarViejo(num, ok));
+    } else copiarViejo(num, ok);
+}
+function copiarViejo(txt, ok) {
+    const t = document.createElement('textarea');
+    t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
+    try { document.execCommand('copy'); ok(); } catch (e) { showToast(txt); }
+    t.remove();
 }
