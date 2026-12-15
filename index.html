@@ -5,21 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ana Sofía · Mis XV Años</title>
     <meta name="description" content="Te invito a celebrar mis XV años el viernes 15 de enero de 2027.">
-    <meta name="theme-color" content="#A95F73">
+    <meta name="theme-color" content="#5F8AA9">
     <!-- Vista previa al compartir por WhatsApp / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ana Sofía · Mis XV Años">
     <meta property="og:description" content="Viernes 15 de enero de 2027 · Te invito a celebrar conmigo 👑">
-    <meta property="og:image" content="vista-previa.jpg">
+    <meta property="og:url" content="https://invitavale.com/XV-Ana-Sofia/">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:image" content="https://invitavale.com/XV-Ana-Sofia/vista-previa.jpg">
+    <meta property="og:image:secure_url" content="https://invitavale.com/XV-Ana-Sofia/vista-previa.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ana Sofía · Mis XV Años">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://invitavale.com/XV-Ana-Sofia/vista-previa.jpg">
     <meta property="og:locale" content="es_DO">
-    <link rel="preload" as="image" href="intro-poster.jpg">
+    <link rel="preload" as="image" href="intro-poster-azul.jpg">
     <link rel="preload" as="image" href="foto0.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="royale.css?v=2">
+    <link rel="stylesheet" href="royale.css?v=3">
     <style>
-    .hero .apellido{font-family:var(--caps);letter-spacing:.34em;font-size:13px;color:#fff;margin:-4px 0 12px;text-shadow:0 1px 8px rgba(90,30,50,.5);text-transform:uppercase}
+    .hero .apellido{font-family:var(--caps);letter-spacing:.34em;font-size:13px;color:#FFFFFF;margin:-4px 0 12px;text-shadow:0 1px 8px rgba(30,65,90,.5);text-transform:uppercase}
     .lugar-img{max-width:360px;margin:26px auto 0;position:relative;z-index:0}
     .lugar .aqui{position:relative;z-index:1}
     .mcols5{gap:8px;flex-wrap:nowrap}
@@ -33,9 +42,9 @@
 
 <!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
 <div id="introVideo" class="intro-video" role="button" tabindex="0" aria-label="Toca para abrir la invitación de Ana Sofía">
-    <video id="doorVideo" poster="intro-poster.jpg" playsinline webkit-playsinline preload="auto">
-        <source src="intro.mp4" type="video/mp4">
-        <source src="intro.webm" type="video/webm">
+    <video id="doorVideo" poster="intro-poster-azul.jpg" playsinline webkit-playsinline preload="auto">
+        <source src="intro-azul.mp4" type="video/mp4">
+        <source src="intro-azul.webm" type="video/webm">
     </video>
     <div class="intro-light"></div>
     <button class="intro-hint" type="button" tabindex="-1">
@@ -65,7 +74,7 @@
             <p class="frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
         </div>
     </section>
-    <div class="edge" style="background:#A95F73"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
+    <div class="edge" style="background:#5F8AA9"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
 
     <!-- 2. PASE DE INVITADO (se llena con el enlace: ?n=Familia%20Pérez&p=2) -->
     <section class="pase light" id="pase">
@@ -84,7 +93,7 @@
             </div>
         </div>
     </section>
-    <div class="edge" style="background:#F8E1E7"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#D08AA0"/></svg></div>
+    <div class="edge" style="background:#E1EEF8"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#8AB3D0"/></svg></div>
 
     <!-- 3. FECHA + CUENTA REGRESIVA -->
     <section class="fecha pink" data-butterflies="3" data-glitter="90">
@@ -107,14 +116,14 @@
             <div><b id="seconds">00</b><small>Seg</small></div>
         </div>
     </section>
-    <div class="edge" style="background:#A95F73"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
+    <div class="edge" style="background:#5F8AA9"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
 
     <!-- 4. MI FIESTA DE XV -->
     <section class="fiesta light">
-        <p class="kicker reveal" style="color:#A95F73">La celebración</p>
+        <p class="kicker reveal" style="color:#5F8AA9">La celebración</p>
         <h2 class="title reveal">Mi Fiesta de XV</h2>
         <div class="lugar reveal">
-            <p class="aqui"><svg width="12" height="16" viewBox="0 0 34 44"><path d="M17 0C7.6 0 0 7.4 0 16.6 0 29 17 44 17 44s17-15 17-27.4C34 7.4 26.4 0 17 0z" fill="#A95F73"/><circle cx="17" cy="16" r="7" fill="#fff"/></svg>¡Aquí será la fiesta!</p>
+            <p class="aqui"><svg width="12" height="16" viewBox="0 0 34 44"><path d="M17 0C7.6 0 0 7.4 0 16.6 0 29 17 44 17 44s17-15 17-27.4C34 7.4 26.4 0 17 0z" fill="#5F8AA9"/><circle cx="17" cy="16" r="7" fill="#FFFFFF"/></svg>¡Aquí será la fiesta!</p>
             <img class="lugar-img" id="lugarImg" src="lugar-acuarela.webp" alt="Acuarela del lugar de la fiesta">
             <p class="vn">Salón de Eventos Larimar</p>
             <p class="va">Toca «¿Cómo llegar?» para ver la ubicación</p>
@@ -128,7 +137,7 @@
         </div>
         <div class="llegar reveal"><a class="btn btn-rose" data-link="mapa" href="#" target="_blank" rel="noopener">¿Cómo llegar?</a></div>
     </section>
-    <div class="edge" style="background:#F8E1E7"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#D08AA0"/></svg></div>
+    <div class="edge" style="background:#E1EEF8"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#8AB3D0"/></svg></div>
 
     <!-- 5. ITINERARIO (editar horas y textos aquí) -->
     <section class="itin pink" data-butterflies="3" data-glitter="90">
@@ -144,7 +153,7 @@
             <div class="ti reveal from-l"><div class="ic"><img class="anim-disco" src="iconos/disco.webp" alt=""></div><span class="dot"></span><div class="tx l"><b>10:00 PM</b><span>¡Hora loca!</span><small>Música, baile y diversión</small></div></div>
         </div>
     </section>
-    <div class="edge" style="background:#A95F73"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
+    <div class="edge" style="background:#5F8AA9"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
 
     <!-- 6. GALERÍA: polaroids apiladas (desliza o usa las flechas) -->
     <section class="gal light">
@@ -180,7 +189,7 @@
 
         
     </section>
-    <div class="edge" style="background:#F8E1E7"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#D08AA0"/></svg></div>
+    <div class="edge" style="background:#E1EEF8"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#8AB3D0"/></svg></div>
 
     <!-- 8. REGALOS -->
     <section class="gift pink" data-butterflies="2" data-glitter="60">
@@ -189,7 +198,7 @@
         <p class="sub reveal" style="font-size:15.5px">es mi mejor regalo. Lo único que deseo es que me acompañes en esta noche tan especial.</p>
         <div class="medal reveal pop"><img class="anim-float" src="icono-regalo.png" alt="Regalo"></div>
     </section>
-    <div class="edge" style="background:#A95F73"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
+    <div class="edge" style="background:#5F8AA9"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 -4 200 12 T400 12 L400 24Z" fill="#FFF9F2"/></svg></div>
 
     <!-- 9. CONFIRMA TU ASISTENCIA -->
     <section class="rsvp light">
@@ -200,7 +209,7 @@
         <p class="limit">Por WhatsApp · 809-775-3733</p>
         <a class="btn btn-rose" data-link="confirmar" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Confirmar por WhatsApp</a>
     </section>
-    <div class="edge" style="background:#F8E1E7"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#D08AA0"/></svg></div>
+    <div class="edge" style="background:#E1EEF8"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 24 L0 12 Q100 28 200 12 T400 12 L400 24Z" fill="#8AB3D0"/></svg></div>
 
     <!-- 10. PIE -->
     <footer class="foot pink" data-butterflies="2" data-glitter="45">
@@ -234,6 +243,6 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="royale.js?v=2" defer></script>
+<script src="royale.js?v=3" defer></script>
 </body>
 </html>
