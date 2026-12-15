@@ -70,7 +70,7 @@ function setupGuest() {
 
 // ---------- Intro: sobre que se abre ----------
 // El toque del invitado arranca la música (lo exigen iPhone y Android) y abre el sobre.
-const SOBRE_DURACION = 3100;   // ms hasta que se ve la portada
+const SOBRE_DURACION = 5300;   // ms hasta que se ve la portada
 
 function initializeIntro() {
     const intro = document.getElementById('introVideo');
